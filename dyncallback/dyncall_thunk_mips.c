@@ -25,8 +25,8 @@
 
 #include "dyncall_thunk.h"
 
-static unsigned short hi16(x) { return ( (unsigned short) (((unsigned int)x)>>16UL) ); }
-static unsigned short lo16(x) { return ( (unsigned short)  ((unsigned int)x)        ); }
+#define hi16(x) ( (unsigned short) (((unsigned long)(x))>>16UL) )
+#define lo16(x) ( (unsigned short)  ((unsigned long)(x))        )
 
 void dcbInitThunk(DCThunk* p, void (*entry)())
 {
